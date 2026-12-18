@@ -1,15 +1,15 @@
-# YouTube-Download-DATALAB
+# YouTube Video Sampling and Download Pipeline
 
 This repository provides a reproducible pipeline for sampling, downloading, and organizing YouTube videos based on user watch history data exported as YouTube watch history JSON files. The workflow is designed for researchers aiming to create transparent and ethically sourced datasets for digital media analysis.
 
-This pipeline is a companion to the [YouTube Video Processing Pipelines](https://github.com/AU-DATALAB/YouTube-Video-Processing-Pipelines) repository, which provides downstream analysis modules for audio, visual, motion, and linguistic feature extraction.
+This pipeline is the first module (M1) of [MAVIC](https://github.com/2U2N/MAVIC), the Multimodal Assessment Vocabulary for Interpretability and Coverage, which extracts visual, audio and linguistic features from the downloaded videos.
 
-This is part of a larger project, "YouTube Video Clasification", headed by [David Wegmann](https://orcid.org/0000-0002-7372-9850), under the ARTS Social Media Influence project of DATALAB – Center for Digital Social Research, Aarhus University. The processed YouTube videos are from participants in the [Data donation as a method for investigating trends and challenges in digital media landscapes at national scale](https://norden.diva-portal.org/smash/record.jsf?pid=diva2%3A1954799&dswid=9605) Project. The project investigates how digital platforms influence public discourse and develops ethical, legally compliant methods for collecting and processing user-contributed data.
+This is part of a larger project, "YouTube Video Classification", headed by [David Wegmann](https://orcid.org/0000-0002-7372-9850), under the ARTS Social Media Influence project of DATALAB – Center for Digital Social Research, Aarhus University. The processed YouTube videos are from participants in the [Data donation as a method for investigating trends and challenges in digital media landscapes at national scale](https://norden.diva-portal.org/smash/record.jsf?pid=diva2%3A1954799&dswid=9605) Project. The project investigates how digital platforms influence public discourse and develops ethical, legally compliant methods for collecting and processing user-contributed data.
 
 
 ## Overview
 
-The *Youtube-Download-DATALAB* workflow enables you to:
+The workflow enables you to:
 
 - **Ingest** watch history JSON files from participants.
 - **Clean and standardize** metadata into a consistent dataset.
@@ -31,7 +31,8 @@ For a detailed discussion of the dataset and research framework, see:
 | `Video_Download_Pipeline.ipynb` | Main pipeline: sample, download, and organize videos using `yt-dlp`.                        |
 | `download_utils.py`             | Reusable helper functions for downloading and organizing videos.                            |
 | `environment.yml`               | Conda environment specification for reproducibility.                                        |
-| `ytutils`                       | Utility module that is used in `Pre_Download.ipynb`                                         |
+| `ytutils/`                      | Loading of the donated watch histories, used in `Pre_Download.ipynb`.                       |
+
 ---
 
 ## Getting Started
@@ -39,8 +40,8 @@ For a detailed discussion of the dataset and research framework, see:
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/MarcusOlesen/Youtube-Download-DATALAB.git
-cd Youtube-Download-DATALAB
+git clone https://github.com/AU-DATALAB/Youtube-Video-Sampling-And-Download-Pipeline.git
+cd Youtube-Video-Sampling-And-Download-Pipeline
 ```
 
 ### 2. Set up the environment
@@ -59,20 +60,15 @@ The workflow is notebook-based:
 1. Start with **`Pre_Download.ipynb`** to prepare and clean the watch history dataset.
 2. Proceed to **`Video_Download_Pipeline.ipynb`** to sample and download the videos.
 
-You can also import the helper functions directly into your own Python workflow:
+The download functions (`download_video`, `download_unique_videos`) are defined in `Video_Download_Pipeline.ipynb`; `download_utils.py` holds the logging and bookkeeping helpers they use.
 
-```python
-from download_utils import download_video
-
-video_url = "https://www.youtube.com/watch?v=example"
-download_video(video_url, output_dir="downloads/")
-```
+Each video is saved as `<video_id>.mp4` with its metadata in `<video_id>.info.json`, the layout MAVIC's feature extractor reads.
 
 ---
 
 ## Integration with Downstream Analysis
 
-After downloading and organizing your YouTube video dataset, you can use the [YouTube Video Processing Pipelines](https://github.com/AU-DATALAB/YouTube-Video-Processing-Pipelines) repository to extract audio, visual, motion, and linguistic features for scientific research. See that repository for detailed instructions on feature extraction and analysis.
+After downloading, point [MAVIC](https://github.com/2U2N/MAVIC)'s feature extractor at the download folder. See its README for installation and usage.
 
 ---
 
@@ -94,9 +90,3 @@ All research and activities of the center is focusing on three contemporary chal
 </p>
 
 For more information, visit [DATALAB's website](https://datalab.au.dk/).
-
-
-
-
-
-
